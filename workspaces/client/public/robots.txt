@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /wsapi
+
+Sitemap: https://memory-cards.mazz.lol/sitemap.xml

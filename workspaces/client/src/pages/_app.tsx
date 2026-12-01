@@ -1,6 +1,7 @@
 import { AppProps } from 'next/app';
 import Head from 'next/head';
 import Script from 'next/script';
+import { useRouter } from 'next/router';
 import { MantineProvider } from '@mantine/core';
 import { RecoilRoot } from 'recoil';
 import { SocketManagerProvider } from '@components/websocket/SocketManagerProvider';
@@ -10,15 +11,24 @@ import { analyticsEnabled, plausibleDomain, plausibleUrl } from '@utils/analytic
 import '@styles/main.css';
 import 'react-toastify/dist/ReactToastify.css';
 
+const siteUrl = 'https://memory-cards.mazz.lol';
+
 export default function _App(props: AppProps) {
   const {Component, pageProps} = props;
+  const router = useRouter();
+
+  // Self-referencing canonical without query string or hash, so lobby invite links (/?lobby=<id>)
+  // point back to the home page. Error pages get no canonical.
+  const isErrorPage = router.pathname === '/404' || router.pathname === '/_error';
+  const canonicalPath = router.asPath.split(/[?#]/)[0] || '/';
 
   return (
     <RecoilRoot>
       <Head>
         <title>Memory Cards</title>
         <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width"/>
-        <meta name="description" content="Memory cards game"/>
+        <meta name="description" content="Play a memory card matching game in your browser, solo or against another player online."/>
+        {!isErrorPage && <link rel="canonical" href={`${siteUrl}${canonicalPath}`}/>}
         <link rel="icon" href="/cards.svg"/>
       </Head>
 
