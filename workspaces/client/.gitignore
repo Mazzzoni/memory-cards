@@ -33,3 +33,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# next.js generates it on dev and build
+next-env.d.ts

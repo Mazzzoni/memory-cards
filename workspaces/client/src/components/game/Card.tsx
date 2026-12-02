@@ -22,6 +22,7 @@ export default function Card({card, cardIndex, onRevealCard, clientId}: Props) {
     >
       <Image
         src={CardsMap(card.card)}
+        alt=""
         className={`
           transition
           hover:scale-[0.85]

@@ -13,7 +13,7 @@ import 'react-toastify/dist/ReactToastify.css';
 
 const siteUrl = 'https://memory-cards.mazz.lol';
 
-export default function _App(props: AppProps) {
+export default function App(props: AppProps) {
   const {Component, pageProps} = props;
   const router = useRouter();
 
