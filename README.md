@@ -11,19 +11,19 @@ Here's a complete article about process and implementation:
 
 ## Installation
 
-To install project locally, make sure to have NodeJS (version 16.13.0 at least) and Yarn (version 1.22.17 at least) installed.
+To install project locally, make sure to have NodeJS installed (version 22 to 24 for the client: Next.js 12 does not build on Node 25 and later; the server runs on Node 26), with corepack enabled (`npm install -g corepack && corepack enable pnpm`): it runs the pnpm version pinned in `package.json`.
 
 * Clone the project `git@github.com:Mazzzoni/memory-cards.git`
 * Enter project `cd memory-cards/`
-* Install dependencies `yarn`
-* Start dev environment for client `yarn start:dev:client`
-* Start dev environment for server `yarn start:dev:server`
+* Install dependencies `pnpm install`
+* Start dev environment for client `pnpm start:dev:client`
+* Start dev environment for server `pnpm start:dev:server`
 
 ## Stack
 
-### Yarn Workspaces
+### pnpm Workspaces
 
-Project makes use of Yarn `workspaces` to manage client and server projects but also to share some code between both.
+Project makes use of a pnpm workspace (`pnpm-workspace.yaml`) to manage client and server projects but also to share some code between both.
 
 ### Next.js / React.js
 

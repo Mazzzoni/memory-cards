@@ -24,3 +24,4 @@ helm/
 **/.next/
 **/dist/
 **/var/
+**/node_modules
