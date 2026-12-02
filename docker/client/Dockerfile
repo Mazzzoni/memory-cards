@@ -1,8 +1,7 @@
 # syntax=docker/dockerfile:1.7
-# Next.js 12 does not build on Node 25 and later (its bundled code still uses buffer.SlowBuffer, removed in
-# Node 25), so the client stays on Node 22 until Next.js is upgraded. A recent corepack is installed (images from
-# Node 25 on ship without it), then it runs the pnpm version pinned in package.json.
-ARG NODE_IMAGE=node:22.23.5-alpine
+# A recent corepack is installed (images from Node 25 on ship without it), then it runs the pnpm version pinned in
+# package.json.
+ARG NODE_IMAGE=node:26.14.0-alpine
 
 FROM ${NODE_IMAGE} AS deps
 WORKDIR /home

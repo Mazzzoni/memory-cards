@@ -11,21 +11,19 @@ export default function Header() {
 
   return (
     <div>
-      <Link href="/">
-        <a onClick={clearGame}>
-          <h1 className="text-4xl font-bold flex space-x-2">
-            <span>Memory Cards</span>
-            <div>
-              <Image
-                src={Cards}
-                alt="playing cards"
-                className="ml-2"
-                width={42}
-                height={42}
-              />
-            </div>
-          </h1>
-        </a>
+      <Link href="/" onClick={clearGame}>
+        <h1 className="text-4xl font-bold flex space-x-2">
+          <span>Memory Cards</span>
+          <div>
+            <Image
+              src={Cards}
+              alt="playing cards"
+              className="ml-2"
+              width={42}
+              height={42}
+            />
+          </div>
+        </h1>
       </Link>
     </div>
   );

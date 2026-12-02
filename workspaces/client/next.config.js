@@ -1,11 +1,8 @@
-// Need to transpile typescript from shared workspace
-const withTM = require('next-transpile-modules')([
-  '@memory-cards/shared',
-]);
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The shared workspace ships TypeScript sources, so Next.js has to compile it.
+  transpilePackages: ['@memory-cards/shared'],
 };
 
-module.exports = withTM(nextConfig);
+module.exports = nextConfig;
