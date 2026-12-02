@@ -1,0 +1,10 @@
+packages:
+  - workspaces/*
+
+# Dependencies with an install script, each decided: these two only print a funding message.
+allowBuilds:
+  '@nestjs/core': false
+  core-js-pure: false
+
+# Only accept versions published at least two days ago (in minutes).
+minimumReleaseAge: 2880
