@@ -7,6 +7,10 @@ services:
       dockerfile: ./docker/server/Dockerfile
     ports:
       - "127.0.0.1:3875:3000"
+    # Error tracking, off when empty: the DSN and the release (deployed git sha) come from the compose env.
+    environment:
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-}
     volumes:
       - "./workspaces/server/var:/home/workspaces/server/var"
     restart: unless-stopped
@@ -15,6 +19,12 @@ services:
     build:
       context: .
       dockerfile: ./docker/client/Dockerfile
+      args:
+        NEXT_PUBLIC_SENTRY_DSN: ${SENTRY_DSN:-}
+        NEXT_PUBLIC_SENTRY_RELEASE: ${SENTRY_RELEASE:-}
     ports:
       - "127.0.0.1:3876:3000"
+    environment:
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-}
     restart: unless-stopped
