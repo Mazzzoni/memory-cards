@@ -16,6 +16,9 @@ RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile --filter @memory-cards/client...
 
 FROM deps AS build
+# Error tracking of the browser bundle: Next.js inlines these at build time. Empty (the default), the SDK is a no-op.
+ARG NEXT_PUBLIC_SENTRY_DSN=""
+ARG NEXT_PUBLIC_SENTRY_RELEASE=""
 COPY workspaces/shared ./workspaces/shared
 COPY workspaces/client ./workspaces/client
 # Next.js inlines the NEXT_PUBLIC_* values of workspaces/client/.env and .env.local here.

@@ -1,3 +1,5 @@
+// Error tracking first, before anything it has to watch is loaded.
+import './instrument';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { GameIoAdapter } from '@app/websocket/game-io.adapter';
